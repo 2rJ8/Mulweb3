@@ -1,0 +1,46 @@
+<header class="bg-dark text-white py-3 mb-4 shadow-sm">
+  <div
+    class="container d-flex flex-wrap justify-content-between align-items-center"
+  >
+    <a
+      routerLink="/"
+      class="navbar-brand d-flex align-items-center gap-2 text-white text-decoration-none"
+      title="Ir a Home"
+    >
+      <span class="fs-4" role="img" aria-label="Icono Librería Comercio"
+        >📚</span
+      >
+      <span class="h4 mb-0">Librería Comercio</span>
+    </a>
+    <nav class="d-flex gap-2">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="btn btn-outline-light btn-sm"
+      >
+        Home
+      </a>
+      <a
+        routerLink="/consultar"
+        routerLinkActive="active"
+        class="btn btn-outline-light btn-sm"
+      >
+        Consultar libros
+      </a>
+      <a
+        routerLink="/crear"
+        routerLinkActive="active"
+        class="btn btn-outline-light btn-sm"
+      >
+        Crear libro
+      </a>
+      <button type="button" (click)="volver()" class="btn btn-secondary btn-sm">
+        Atrás
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="contenido" class="container">
+  <router-outlet />
+</main>

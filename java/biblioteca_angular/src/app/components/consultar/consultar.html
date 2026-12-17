@@ -1,0 +1,71 @@
+<div class="card shadow-sm p-4">
+  <h2 class="h4 mb-3">Libros de la biblioteca</h2>
+  <form (ngSubmit)="buscar()" class="row g-2 align-items-end mb-4">
+    <div class="col-sm-4">
+      <label for="formularioBuscarAutor" class="form-label mb-1">Autor:</label>
+      <input
+        type="text"
+        class="form-control"
+        id="formularioBuscarAutor"
+        name="formularioBuscarAutor"
+        [(ngModel)]="autorInput"
+      />
+    </div>
+    <div class="col-sm-4">
+      <label for="formularioBuscarTitulo" class="form-label mb-1"
+        >Título:</label
+      >
+      <input
+        type="text"
+        class="form-control"
+        id="formularioBuscarTitulo"
+        name="formularioBuscarTitulo"
+        [(ngModel)]="tituloInput"
+      />
+    </div>
+    <div class="col-sm-2">
+      <label for="formularioBuscarEstado" class="form-label mb-1"
+        >Estado:</label
+      >
+      <select
+        class="form-select"
+        id="formularioBuscarEstado"
+        name="formularioBuscarEstado"
+        [(ngModel)]="estadoInput"
+      >
+        <option value="">Todos</option>
+        <option value="disponible">Disponibles</option>
+        <option value="prestado">Prestados</option>
+      </select>
+    </div>
+    <div class="col-sm-1 d-grid">
+      <button type="submit" class="btn btn-primary">Buscar</button>
+    </div>
+    <div class="col-sm-1 d-grid">
+      <button type="button" class="btn btn-outline-secondary" (click)="limpiar()">
+        Limpiar
+      </button>
+    </div>
+  </form>
+  <div id="listaLibros">
+    @if (todosLosLibros().length === 0) {
+    <p class="text-muted mb-0">Todavía no hay libros.</p>
+    } @else if (librosFiltrados().length === 0) {
+    <p class="text-muted mb-0">No se encontraron libros con esos filtros.</p>
+    } @else {
+    <ul class="list-group">
+      @for (libro of librosFiltrados(); track libro.id) {
+    <app-libro-item
+      [libro]="libro"
+      (togglePrestado)="alternarPrestamo($event)"
+      (eliminar)="eliminarLibro($event)"
+    />
+      }
+    </ul>
+    }
+  </div>
+  <p class="text-muted mt-3 mb-0">
+    Mostrando {{ librosFiltrados().length }} de {{ todosLosLibros().length }}
+    libros
+  </p>
+</div>

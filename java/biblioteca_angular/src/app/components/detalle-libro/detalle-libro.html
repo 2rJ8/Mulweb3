@@ -1,0 +1,123 @@
+@if (libro(); as libroActual) {
+<section class="card shadow-sm p-4">
+  @if (modoEdicion()) {
+  <h2 class="h4 mb-3">Editar libro</h2>
+  <form (ngSubmit)="guardarCambios()" novalidate>
+    <div class="mb-3">
+      <label for="tituloLibro" class="form-label">Título:</label>
+      <input
+        type="text"
+        id="tituloLibro"
+        name="titulo"
+        class="form-control"
+        [class.is-invalid]="errorTitulo()"
+        [(ngModel)]="titulo"
+      />
+      @if (errorTitulo()) {
+      <div class="invalid-feedback">{{ errorTitulo() }}</div>
+      }
+    </div>
+    <div class="mb-3">
+      <label for="autorLibro" class="form-label">Autor:</label>
+      <input
+        type="text"
+        id="autorLibro"
+        name="autor"
+        class="form-control"
+        [class.is-invalid]="errorAutor()"
+        [(ngModel)]="autor"
+      />
+      @if (errorAutor()) {
+      <div class="invalid-feedback">{{ errorAutor() }}</div>
+      }
+    </div>
+    <div class="mb-3">
+      <label for="paginasLibro" class="form-label">Páginas:</label>
+      <input
+        type="number"
+        id="paginasLibro"
+        name="paginas"
+        class="form-control"
+        step="1"
+        [class.is-invalid]="errorPaginas()"
+        [(ngModel)]="paginas"
+      />
+      @if (errorPaginas()) {
+      <div class="invalid-feedback">{{ errorPaginas() }}</div>
+      }
+    </div>
+    <div class="mb-3">
+      <label for="categoriaLibro" class="form-label">Categoría:</label>
+      <input
+        type="text"
+        id="categoriaLibro"
+        name="categoria"
+        class="form-control"
+        [(ngModel)]="categoria"
+      />
+    </div>
+    @if (mensajeError()) {
+    <p class="text-danger" role="alert">{{ mensajeError() }}</p>
+    }
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary">Guardar cambios</button>
+      <button
+        type="button"
+        class="btn btn-outline-secondary"
+        (click)="cancelarEdicion()"
+      >
+        Cancelar
+      </button>
+    </div>
+  </form>
+  } @else {
+  <h2 class="h4 mb-3">{{ libroActual.titulo }}</h2>
+  <p>
+    <span
+      class="badge"
+      [class.bg-success]="!libroActual.prestado"
+      [class.bg-warning]="libroActual.prestado"
+      [class.text-dark]="libroActual.prestado"
+    >
+      {{ libroActual.prestado ? "Prestado" : "Disponible" }}
+    </span>
+  </p>
+  <dl class="row">
+    <dt class="col-sm-3">Autor</dt>
+    <dd class="col-sm-9">{{ libroActual.autor }}</dd>
+    <dt class="col-sm-3">Páginas</dt>
+    <dd class="col-sm-9">{{ libroActual.paginas }}</dd>
+    <dt class="col-sm-3">Categoría</dt>
+    <dd class="col-sm-9">{{ libroActual.categoria }}</dd>
+  </dl>
+  <p>{{ libroActual.describir() }}</p>
+  <div class="d-flex flex-wrap gap-2">
+    <button
+      type="button"
+      class="btn btn-outline-primary"
+      (click)="alternarPrestamo()"
+    >
+      {{ libroActual.prestado ? "Devolver" : "Marcar prestado" }}
+    </button>
+    <button type="button" class="btn btn-primary" (click)="editarLibro()">
+      Editar libro
+    </button>
+    <button
+      type="button"
+      class="btn btn-outline-danger"
+      (click)="eliminarLibro()"
+    >
+      Eliminar
+    </button>
+    <a routerLink="/consultar" class="btn btn-outline-secondary">
+      Volver al listado
+    </a>
+  </div>
+  }
+</section>
+} @else {
+<div class="alert alert-warning" role="alert">
+  <p class="mb-3">No se encontró ningún libro con ese ID</p>
+  <a routerLink="/consultar" class="btn btn-primary">Volver a consultar</a>
+</div>
+}

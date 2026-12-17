@@ -1,0 +1,73 @@
+<div class="card shadow-sm p-4" style="max-width: 500px">
+  <h2 class="h4 mb-3">Crear un nuevo libro</h2>
+  <form (ngSubmit)="guardarLibro()" novalidate>
+    <div class="mb-3">
+      <label for="titulo" class="form-label">Título:</label>
+      <input
+        type="text"
+        id="titulo"
+        name="titulo"
+        class="form-control"
+        [class.is-invalid]="errorTitulo()"
+        [(ngModel)]="titulo"
+      />
+      @if (errorTitulo()) {
+      <div class="invalid-feedback">{{ errorTitulo() }}</div>
+      }
+    </div>
+    <div class="mb-3">
+      <label for="autor" class="form-label">Autor:</label>
+      <input
+        type="text"
+        id="autor"
+        name="autor"
+        class="form-control"
+        [class.is-invalid]="errorAutor()"
+        [(ngModel)]="autor"
+      />
+      @if (errorAutor()) {
+      <div class="invalid-feedback">{{ errorAutor() }}</div>
+      }
+    </div>
+    <div class="mb-3">
+      <label for="paginas" class="form-label">Páginas:</label>
+      <input
+        type="number"
+        id="paginas"
+        name="paginas"
+        class="form-control"
+        min="1"
+        step="1"
+        [class.is-invalid]="errorPaginas()"
+        [(ngModel)]="paginas"
+      />
+      @if (errorPaginas()) {
+      <div class="invalid-feedback">{{ errorPaginas() }}</div>
+      }
+    </div>
+    <div class="mb-3">
+      <label for="categoria" class="form-label">Categoría:</label>
+      <select
+        id="categoria"
+        name="categoria"
+        class="form-select"
+        [(ngModel)]="categoria"
+      >
+        @for (opcion of categorias; track opcion) {
+        <option [value]="opcion">{{ opcion }}</option>
+        }
+      </select>
+    </div>
+    <button type="submit" class="btn btn-success">Guardar libro</button>
+  </form>
+  @if (mensaje()) {
+  <p
+    id="mensaje"
+    class="mt-3 mb-0 fw-semibold"
+    [class.text-success]="!esError()"
+    [class.text-danger]="esError()"
+  >
+    {{ mensaje() }}
+  </p>
+  }
+</div>
